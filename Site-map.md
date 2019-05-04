@@ -1,1 +1,0 @@
-* [[Compile from source|CompileFromSource]]

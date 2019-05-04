@@ -1,1 +1,1 @@
-Welcome to the rifiuti2 wiki!
+* How to [[compile from source|Compile-From-Source]]

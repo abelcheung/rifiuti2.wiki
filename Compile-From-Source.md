@@ -1,133 +1,72 @@
+If looking for old instructions for 0.7.0 version or older,
+[[follow the old instructions|Old Compile From Source]].
+`rifiuti2` switched over to CMake since 0.8.0.
+
 # For the impatient
 
 ```sh
-$ autoreconf -f -i -v  #(only for building from git source)
-$ ./configure
-$ make check
-$ make install  #(optional)
+$ tar -Jxf rifiuti2-0.8.0-Source.tar.xz  # or do git checkout
+$ cmake -S rifiuti2-0.8.0 -B _build -G Ninja -DCMAKE_BUILD_TYPE=RelWithDebInfo
+$ cmake --build _build
+$ cd _build && ctest -T test --progress; cd ..
+$ cmake --install _build --prefix <somewhere>  # for packagers
 ```
 
 # Compile Requirements
 
-* `glib` ≥ 2.28 (deveopment headers and libraries)
-    * The requirement on MinGW is higher, needing `glib` ≥ 2.40
-* `pkg-config` or `pkgconf` (on BSD)
-* basic development toolchain
-    * C compiler &mdash; both `gcc` and `clang` are tested
-    * `make` (non-GNU make also works)
+* `cmake` ≥ 3.17
+* `ninja` (good old `make` should work too if `cmake` is not using `Ninja` generator, but not rigorously tested)
+* `glib` ≥ 2.40 (deveopment headers and libraries)
+* `pkgconf` (some Linux might only have the obsolete `pkg-config`)
+* C compiler &mdash; both `gcc` and `clang` are tested
 * (Solaris only) `iconv/extra` package
+* (optional) `xmllint` utility from `libxml2` is used for some tests
 
-Building from fresh git source needs some extra packages:
-* `automake` ≥ 1.11
-* GNU `gettext` 0.19.x
-  * plus `autopoint` subpackage on Debian / Ubuntu family
-  * 0.18.x should also work; one must manually edit `configure.ac` and
-    modify line with `AM_GNU_GETTEXT_VERSION([0.19])` (use 0.18 instead),
-    then re-run `autoreconf` as documented below
+## On Windows
 
-A few extra programs are also checked (`iconv`, `xmllint`), but they are
-for testsuite only and not necessary for building software.
+Only MSYS2 is supported; `rifiuti2` doesn't build with
+Visual Studio yet. It is easiest to install all requirements with
+following command, once you obtain a MSYS2 shell of
+[desired environment][msys_env]:
 
-# Procedure on non-Windows platform &amp; Cygwin
+[msys_env]: https://www.msys2.org/docs/environments/
 
-1. (*git source only*) Autotools files need to be generated if compiling
-from fresh git source. This step isn't necessary for tarball.
-    ```
-    $ autoreconf -f -i -v
-    ```
+```sh
+$ pacboy -S toolchain:p glib2:p cmake:p libxml2:p
+```
 
-2. Everything follows the usual autotools procedure. `CC` variable should be specified for clang users:
+Distributed Windows binaries are built under `MINGW32` and `UCRT64`
+MSYS2 environments.
 
-    | Compiler | Invoke as |
-    | -------- | --------- |
-    | `gcc`    | `$ ./configure && make check` |
-    | `clang`  | `$ ./configure CC=clang && make check` |
 
-3. (*Optional*) install software with admin privilege. By default
-   it would be installed under `/usr/local`. Use
-   `configure --prefix=<PREFIX>` to override it.
-    ```
-    # make install
-    ```
+# Build Procedure
 
-`rifiuti2` can be used even without installing, only that output messages
-would not be translated; functionality would not change at all.
+1. Extract source archive, or use a `git` checkout folder directly if you
+   are feeling brave.
 
-If compile or `make check` fails, please [report problem on Github page][3],
-describing your OS and compile environment, and attach relevant testsuite
-log file(s).
+1. Configure step: out-of-tree build is the standard recommanded
+   practice for `cmake`. The TL;DR procedure on top of document
+   uses folder named `_build` outside source tree to place all
+   built content. Various config can be changed in this step.
+   - Say if one wants to use non-default compiler (default is `cc` found in path), add `-D CMAKE_C_COMPILER=/path/to/compiler`
+   - Default build type is [`RelWithDebInfo`][buildtype]. One can
+   change it to `-D CMAKE_BUILD_TYPE=Debug` for a debug build,
+   for example.
 
-# Procedure on MSYS2 / MinGW-w64
+1. Build step: `cmake --build _build` creates all executables under
+   `_build` folder. _The programs are now ready for use_.
 
-This section solely covers building for 32bit and 64bit target under
-[MSYS2][1], where `rifiuti2` has only been thoroughly tested on.
-There are other similar distributions like [win-build][4]
-(also based on mingw-w64) or [old MSYS][5] (used to be 32-bit only
-but seems to support 64-bit now); your mileage may vary.
+1. Test step: though not strictly necessary, it is recommended to
+   perform this step to ensure safety. Note that `ctest` must be
+   executed inside build folder.
 
-1. **MSYS2 users must build from git source instead of distributed tarball.**
-MSYS2 `autoconf` has custom modification on handling newline issues between
-different platforms, which is not avaialble on tarball. Test suites are
-guaranteed to fail otherwise. Generate autotools files first:
-    ```
-    $ autoreconf -f -i -v
-    ```
+[buildtype]: https://stackoverflow.com/a/48755129/3830926
 
-2. For 64-bit build target, follow devel packages below are needed,
-which can be installed via `pacman`, its package manager.
-For 32-bit builds, replace all instances of `x86_64` with `i686`.
-    * `automake-wrapper`
-    * `autoconf`
-    * `mingw-w64-x86_64-gcc` and/or `mingw-w64-x86_64-clang`
-    * `mingw-w64-x86_64-pkg-config`
-    * `mingw-w64-x86_64-glib2`
+`rifiuti2` can be used immediately without installing.
 
-3. (*static build only*) glib 2.60 package has bug in pkgconfig file,
-   which needs to be edited manually **before** running `configure`. Search
-   for this line in `/mingw64/lib/glib-2.0.pc` (or under `/mingw32` for 32-bit build):
-    ```
-    Libs: -lintl -L${libdir} -lglib-2.0
-    ```
-   Move `-lintl` to end of line, so it would be:
-    ```
-    Libs: -L${libdir} -lglib-2.0 -lintl
-    ```
-4. Follow usual autotools procedure to run `configure` script and make.
-   However, `make` is available in MinGW as `mingw32-make`, so
-   invocation of `configure` is a bit different:
-   ```sh
-   $ ./configure MAKE=mingw32-make
-   #(or ./configure MAKE=mingw32-make --enable-static)
-   $ mingw32-make check
-   ```
+If compile or test step fails, [please report problem][issue],
+describing your OS and compile environment, and attach relevant
+testsuite log file(s) if needed.
 
-# Running as standalone Windows executable
+[issue]: https://github.com/abelcheung/rifiuti2/issues
 
-There are 2 choices allowing `rifiuti2` to run outside MSYS2 / MinGW
-bash:
-1. Compile program statically with `./configure --enable-static`. This
-   is the chosen route for Windows binary distributed since 0.6.1.
-2. Compile program dynamically (without options), and then copy all
-    necessary libraries under either `/mingw64/bin` or `/mingw32/bin` to
-    the same folder `rifiuti` binaries reside in. This was how it's
-    done for distribution of older versions.
-
-*Hint*: For 2<sup>nd</sup> case, use `ldd rifiuti.exe` to discover
-external libraries `rifiuti2` is linked against.
-
-**For the record**: here are versions of distributed Windows binaries
-and their corresponding glib version:
-
-| rifiuti2 version | glib version | date |
-| ----- | ---- | --- |
-| 0.6.1 | 2.44 | circa May 2015 |
-| 0.7.0 | 2.60 | 2<sup>nd</sup> quarter 2019 |
-
-# Compile on macOS
-(*To be filled*)
-
-[1]: https://msys2.github.io/
-[2]: http://mingw-w64.yaxm.org/doku.php
-[3]: https://github.com/abelcheung/rifiuti2/issues
-[4]: https://mingw-w64.org/doku.php/download/win-builds
-[5]: http://www.mingw.org/wiki/msys

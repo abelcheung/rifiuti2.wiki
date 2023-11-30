@@ -57,3 +57,25 @@ the Packaging Status badge for further info.
 
 
 <br clear="left"/>
+
+
+# Packages for Windows
+
+Windows binaries are officially provided [on Github release page][rel].
+
+[rel]: https://github.com/abelcheung/rifiuti2/releases/
+
+For various technical reasons, users of very ancient Windows
+platforms may not be able to use latest `rifiuti2` on their OS.
+For following versions, get their corresponding `rifiuti2`
+version:
+
+| supported Windows  |  `rifiuti2` version  | `glib` library |   via    |
+| ------------------ | :------------------: | :------------: | -------- |
+| XP, Server 2003    |   [0.6.1][rel_061]   |      2.44      | -        |
+| Vista, Server 2008 |   [0.7.0][rel_070]   |      2.60      | AppVeyor |
+| 7, Server 2008 R2  | [latest][rel_latest] |     2.78.1     | GitHub   |
+
+[rel_061]: https://github.com/abelcheung/rifiuti2/releases/tag/0.6.1
+[rel_070]: https://github.com/abelcheung/rifiuti2/releases/tag/0.7.0
+[rel_latest]: https://github.com/abelcheung/rifiuti2/releases/latest

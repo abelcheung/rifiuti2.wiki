@@ -4,12 +4,13 @@ The pre-Vista and post-Vista recycle bin formats
 [are so different][tech] that
 2 separate programs are used to read in each case:
 
-Program        | Recycle bin from OS |
----------------|---------------------|
-`rifiuti-vista`|Vista or Server 2008 &mdash; newest desktop or server |
-`rifiuti`      |Windows 95 &mdash; XP or Server 2003|
+    Program     |                  Recycle bin from OS
+--------------- | -----------------------------------------------------
+`rifiuti-vista` | Vista or Server 2008 &mdash; newest desktop or server
+`rifiuti`       | Windows 95 &mdash; XP or Server 2003
 
-For normal usage, most people would want to use `rifiuti-vista` (or `rifiuti-vista.exe` on Windows). Note that both utilities are console
+For normal usage, most people would want to use `rifiuti-vista` (or
+`rifiuti-vista.exe` on Windows). Note that both utilities are console
 programs, so Windows users should run them under Command Prompt
 or PowerShell, though they can show GUI help dialog as a hint.
 
@@ -19,7 +20,7 @@ Both utilities return success upon completion, and
 [tech]: https://abelcheung.github.io/rifiuti2/technical/
 
 
-## Output sample
+## Output format
 
 By default, both programs dump tab-delimited field text,
 which can be viewed on screen or imported into spreadsheet
@@ -32,22 +33,39 @@ Version: 2
 OS Guess: Windows 10 or above
 Time zone: UTC [+0000]
 
-Index   Deleted Time    Size    Path
-$IKEGS1G        2015-04-04 17:19:52 0       C:\Users\user\123
-$IQ7LAXT.png    2015-04-04 17:20:01 6455    C:\Users\user\Pictures\web-canvas.png
-$I7R52EG.txt    2015-04-04 17:24:09 14      C:\Temp\dummy.txt
-$IHO61YT        2015-04-07 23:32:07 12884901888     C:\Temp\largefile
-$IROMPZ0.exe    2015-04-19 10:49:59 1761792 C:\Some\secret.exe
+Index   Deleted Time    Gone?   Size    Path
+$IKEGS1G        2015-04-04 17:19:52 FALSE   0       C:\Users\user\123
+$IQ7LAXT.png    2015-04-04 17:20:01 TRUE    6455    C:\Users\user\Pictures\web-canvas.png
+$I7R52EG.txt    2015-04-04 17:24:09 TRUE    14      C:\Temp\dummy.txt
+$IHO61YT        2015-04-07 23:32:07 TRUE    12884901888     C:\Temp\largefile
+$IROMPZ0.exe    2015-04-19 10:49:59 FALSE   1761792 C:\Some\secret.exe
 ```
+
+### Preamble
+
+Usually the heading contains following info:
+
+- The path argument supplied in command line
+- Version of recycle bin extracted from index file data
+- Educated guess of Windows version that generates recycle bin, based
+  on recycle bin format and the version data above
+- For Windows 95 and NT4, there is extra info showing how many recycle
+  bin records have ever existed in history
+
+### Index field
 
 Index field has different meaning for pre-Vista
 and post-Vista versions:
 
 - `INFO2` file uses a number to indicate chronological order of items
-- For Vista or above, this is the index file name inside recycle bin folder, which matches the original file extension but prepended by some random alphanumeric characters
+- For Vista or above, this is the index file name inside recycle bin
+  folder, which matches the original file extension but prepended by
+  some random alphanumeric characters
 
-Deleted time is in UTC time by default, differ slightly under different
-output mode:
+### Time field
+
+Deleted time is in UTC time by default, and differ slightly under
+different output mode:
 
 |       Mode        |   Time format   |  (3PM at 2014 X'mas)   |
 | ----------------- | --------------- | ---------------------- |
@@ -56,7 +74,33 @@ output mode:
 
 [iso]: https://www.iso.org/iso-8601-date-and-time-format.html
 
+### Gone field
+
+If a trashed file has been permanently deleted, or has been restored
+onto filesystem, then it is considered "gone".
+
+- From Windows 98 onwards, this info is kept in `INFO2` entries
+- Since Vista, only restored file retains the index entry.
+  Permanently deleted trash file won't show up in output.
+
+### Other fields
+
 File size and file path are self-explanatory.
+
+### XML output mode
+
+`rifiuti2` also supports output in XML format, dumping data equivalent
+to TSV output (except Windows version guess). It is always in UTF-8 encoding.
+
+```xml
+<?xml version="1.0" encoding="UTF-8"?>
+<recyclebin format="file" version="0" ever_existed="16">
+  <filename><![CDATA[INFO-95-ja-1]]></filename>
+  <record index="1" time="2015-05-11T05:59:49Z" gone="false" size="32768">
+    <path><![CDATA[D:\WINDOWS\ﾃﾞｽｸﾄｯﾌﾟ\The Microsoft Network のｾｯﾄｱｯﾌﾟ.lnk]]></path>
+  </record>
+  ......
+```
 
 ## Command options
 
@@ -70,6 +114,24 @@ Write output to `FILE`.
 Output in XML format instead of tab-delimited values.
 With XML mode, all [plain text options](#plain-text-options)
 are disallowed, and result is always in UTF-8 encoding.
+
+
+**`-z`**<br/>**`--localtime`**
+
+Present deletion time in numeric time zone of local system. UTC time
+is shown if option is not provided, which is the time
+value recorded in index files. Using the X'mas example above, the
+time for Berlin (without daylight saving time) would be
+`2014-12-25T16:00:00+0100`.
+
+
+**`--live`**
+
+Perform a live probation on current Windows system, and dump output
+for _all_ recycle bins available. It is supported under Windows
+Subsystem for Linux as well, performing probation on the Windows host
+instead. When using this option, recycle bin path is not shown,
+and Windows version is directly retrieved from registry.
 
 
 **`-l CODEPAGE`**<br/>
@@ -92,15 +154,6 @@ stick with [Microsoft code pages][cpi]:
 Windows 95, 98 or ME, since recycle bin records don't have any
 unicode file name. This option does not exist in `rifiuti-vista`,
 which _only_ uses unicode.
-
-
-**`-z`**<br/>**`--localtime`**
-
-Present deletion time in numeric time zone of local system. UTC time
-is shown if option is not provided, which is the time
-value recorded in index files. Using the X'mas example above, the
-time for Berlin (without daylight saving time) would be
-`2014-12-25T16:00:00+0100`.
 
 
 ### Plain Text Options
@@ -147,7 +200,7 @@ Show plain text output options
 
 **`-8`**<br/>
 **`--always-utf8`**<br/>
-_(Deprecated since 0.7.0, removed in 0.8.0)_
+_(Deprecated and become dummy since 0.7.0)_
 
 Force output content to use UTF-8 text encoding
 
@@ -176,3 +229,8 @@ Write comma-delimited result to `result.csv`
 
 Assuming `INFO2` from Hebrew version of Windows, display entries
 using 8.3 file names without header and metadata
+
+`rifiuti-vista --live -n`
+
+Probe current Windows system and dump output for all recycle bins
+without header

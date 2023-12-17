@@ -22,7 +22,7 @@ Both utilities return success upon completion, and
 
 ## Output format
 
-By default, both programs dump tab-delimited field text,
+By default, both programs dump tab-delimited field text (TSV),
 which can be viewed on screen or imported into spreadsheet
 program:
 
@@ -109,23 +109,17 @@ to TSV output (except Windows version guess). It is always in UTF-8 encoding.
 Write output to `FILE`.
 
 
-**`-x`**<br/>**`--xml`**
-
-Output in XML format instead of tab-delimited values.
-With XML mode, all [plain text options](#plain-text-options)
-are disallowed, and result is always in UTF-8 encoding.
-
-
 **`-z`**<br/>**`--localtime`**
 
-Present deletion time in numeric time zone of local system. UTC time
+Present deletion time as local system time. UTC time
 is shown if option is not provided, which is the time
-value recorded in index files. Using the X'mas example above, the
-time for Berlin (without daylight saving time) would be
+value recorded in index files. Using the X'mas example above,
+the time for Berlin (without daylight saving time) would be
 `2014-12-25T16:00:00+0100`.
 
 
-**`--live`**
+**`--live`**<br/>
+_(Since 0.8.0)_
 
 Perform a live probation on current Windows system, and dump output
 for _all_ recycle bins available. It is supported under Windows
@@ -156,13 +150,14 @@ unicode file name. This option does not exist in `rifiuti-vista`,
 which _only_ uses unicode.
 
 
-### Plain Text Options
+### Output Format Options
 
 **`-t STRING`**<br/>**`--delimiter=STRING`**
 
-String to use as delimiter (<kbd>TAB</kbd> by default). Other than
+Fields are separated using <kbd>TAB</kbd> by default under text
+output, but can be customized with this option. Other than
 normal ASCII characters (comma is a pretty common choice),
-several escape sequences are also recognised:
+several escape sequences are also recognized:
 
 | Character |     Meaning     |
 | --------- | --------------- |
@@ -174,7 +169,25 @@ several escape sequences are also recognised:
 
 **`-n`**<br/>**`--no-heading`**
 
-Only show entries; no metadata or field headers
+Only show entries; no metadata or field headers are printed.
+
+
+**`-f xml`**<br/>
+**`--format xml`**<br/>
+_(Since 0.8.1)_
+
+Output in XML format instead of tab-delimited values.
+With XML mode, all [plain text options](#plain-text-options)
+are disallowed, and result is always in UTF-8 encoding.
+DTD file is available under `test` folder for XML validation.
+
+
+**`-f json`**<br/>
+**`--format json`**<br/>
+_(Since 0.8.1)_
+
+Ditto, but in JSON format. JSON schema file is available
+under `test` folder for data validation.
 
 
 ### Miscellaneous options
@@ -191,16 +204,19 @@ Show common help options
 
 Show all help options
 
-**`--help-text`**
-
-Show plain text output options
-
 
 ### Deprecated options
 
+**`-x`**<br/>
+**`--xml`**<br/>
+_(Deprecated since 0.8.1)_
+
+Alias of `-f xml` (XML output format)
+
+
 **`-8`**<br/>
 **`--always-utf8`**<br/>
-_(Deprecated and become dummy since 0.7.0)_
+_(Deprecated and become dummy since 0.7.0; removed since 0.8.1)_
 
 Force output content to use UTF-8 text encoding
 

@@ -138,12 +138,12 @@ encoding.
 
 ## Command options
 
-**`-o FILE`**<br/>**`--output=FILE`**
+- **`-o FILE`**, **`--output=FILE`**
 
 Write output to `FILE`.
 
 
-**`-z`**<br/>**`--localtime`**
+- **`-z`**, **`--localtime`**
 
 Present deletion time as local system time. UTC time
 is shown if option is not provided, which is the time
@@ -152,25 +152,27 @@ the time for Berlin (without daylight saving time) would be
 `2014-12-25T16:00:00+0100`.
 
 
-**`--live`**<br/>
-_(Since 0.8.0)_
+- **`--live`** _(Since 0.8.0, Only available in_ `rifiuti-vista` _)_
 
 Perform a live probation on current Windows system.
 See [[corresponding feature description above|Usage and Examples#Live system probation]] for detail.
 
 
-**`-l CODEPAGE`**<br/>
-**`--legacy-filename=CODEPAGE`**<br/>
-_(Only available in_ `rifiuti` _)_
+- **`-l CODEPAGE`**,
+  **`--legacy-filename=CODEPAGE`**
+  _(Only available in_ `rifiuti` _)_
 
 Show legacy filename if available (like `D:\Progra~1\`),
 and specify the [Code Page][cp] used in the Windows system producing
 this `INFO2` file. Any encodings supported by **`iconv`** can be used,
 but for maximum accuracy of file name results, it is better to
-stick with [Microsoft code pages][cpi]:
+stick with [Microsoft code pages][cpi]. For example:
 
-- `CP850` or `CP1252` for west European Windows
-- `CP932` for Japanese, etc.
+|      Code page      | Localisation |
+| ------------------- | ------------ |
+| `CP850` or `CP1252` | west Europe  |
+| `CP932`             | Japan        |
+| `CP1255`            | Hebrew       |
 
 [cp]: https://learn.microsoft.com/en-us/windows/win32/intl/code-pages
 [cpi]: https://learn.microsoft.com/en-us/windows/win32/intl/code-page-identifiers
@@ -183,7 +185,7 @@ which _only_ uses unicode.
 
 ### Output Format Options
 
-**`-t STRING`**<br/>**`--delimiter=STRING`**
+- **`-t STRING`**, **`--delimiter=STRING`**
 
 Fields are separated using <kbd>TAB</kbd> by default under text
 output, but can be customized with this option. Other than
@@ -198,24 +200,24 @@ several escape sequences are also recognized:
 | `\e`      | escape          |
 
 
-**`-n`**<br/>**`--no-heading`**
+- **`-n`**, **`--no-heading`**
 
 Only show entries; no metadata or field headers are printed.
 
 
-**`-f xml`**<br/>
-**`--format xml`**<br/>
-_(Since 0.8.1)_
+- **`-f xml`**,
+  **`--format xml`**
+  _(Since 0.8.1)_
 
 Output in XML format instead of tab-delimited values.
-With XML mode, all [plain text options](#plain-text-options)
+With XML mode, all plain text options (`-n`, `-t`)
 are disallowed, and result is always in UTF-8 encoding.
 DTD file is available under `test` folder for XML validation.
 
 
-**`-f json`**<br/>
-**`--format json`**<br/>
-_(Since 0.8.1)_
+- **`-f json`**,
+  **`--format json`**
+  _(Since 0.8.1)_
 
 Ditto, but in JSON format. JSON schema file is available
 under `test` folder for data validation.
@@ -223,11 +225,11 @@ under `test` folder for data validation.
 
 ### Miscellaneous options
 
-**`-v`**<br/>**`--version`**
+- **`-v`**, **`--version`**
 
 Print version information
 
-**`-h`**<br/>**`--help`**
+- **`-h`**, **`--help`**
 
 Show common help options
 
@@ -238,16 +240,16 @@ Show all help options
 
 ### Deprecated options
 
-**`-x`**<br/>
-**`--xml`**<br/>
-_(Deprecated since 0.8.1)_
+- **`-x`**,
+  **`--xml`**
+  _(Deprecated since 0.8.1)_
 
 Alias of `-f xml` (XML output format)
 
 
-**`-8`**<br/>
-**`--always-utf8`**<br/>
-_(Deprecated and become dummy since 0.7.0; removed since 0.8.1)_
+- **`-8`**,
+  **`--always-utf8`**
+  _(Deprecated and become dummy since 0.7.0; removed since 0.8.1)_
 
 Force output content to use UTF-8 text encoding
 

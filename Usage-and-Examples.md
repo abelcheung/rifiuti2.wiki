@@ -20,6 +20,18 @@ Both utilities return success upon completion, and
 [tech]: https://abelcheung.github.io/rifiuti2/technical/
 
 
+## Live system probation
+
+With `--live` option (`rifiuti-vista` only), it can scan user's current
+Windows system, and dump output for _all_ recycle bins available.
+It is supported under [Windows Subsystem for Linux][wsl] as well,
+performing probation on the Windows host instead.
+When using this option, recycle bin path is not shown,
+and Windows version is directly retrieved from registry.
+
+[wsl]: https://learn.microsoft.com/en-us/windows/wsl/about
+
+
 ## Output format
 
 By default, both programs dump tab-delimited field text (TSV),
@@ -89,8 +101,12 @@ File size and file path are self-explanatory.
 
 ### XML output mode
 
-`rifiuti2` also supports output in XML format, dumping data equivalent
-to TSV output (except Windows version guess). It is always in UTF-8 encoding.
+`rifiuti2` also supports output in XML format, dumping data
+equivalent to TSV output (except Windows version guess).
+It is always in UTF-8 encoding.
+
+Corresponding DTD schema is available under `test` folder of
+source archive or git repository.
 
 ```xml
 <?xml version="1.0" encoding="UTF-8"?>
@@ -100,6 +116,24 @@ to TSV output (except Windows version guess). It is always in UTF-8 encoding.
     <path><![CDATA[D:\WINDOWS\ﾃﾞｽｸﾄｯﾌﾟ\The Microsoft Network のｾｯﾄｱｯﾌﾟ.lnk]]></path>
   </record>
   ......
+```
+
+### JSON output mode
+
+Since 0.8.1 it can also dump JSON format of equivalent data,
+with `-f json` option. Like XML output, JSON is always in UTF-8
+encoding.
+
+```json
+{
+  "format": "file",
+  "version": 0,
+  "ever_existed": 16,
+  "path": "test/samples/INFO-95-ja-1",
+  "records": [
+    {"index": 1, "time": "2015-05-11T05:59:49Z", "gone": false, "size": 32768, "path": "D:\\WINDOWS\\ﾃﾞｽｸﾄｯﾌﾟ\\The Microsoft Network のｾｯﾄｱｯﾌﾟ.lnk"},
+    {"index": 2, "time": "2015-05-11T06:00:25Z", "gone": false, "size": 950272, "path": "D:\\WINDOWS\\ﾃﾞｽｸﾄｯﾌﾟ\\新規ﾋﾞｯﾄﾏｯﾌﾟ ｲﾒｰｼﾞ.bmp"},
+    ......
 ```
 
 ## Command options
@@ -121,11 +155,9 @@ the time for Berlin (without daylight saving time) would be
 **`--live`**<br/>
 _(Since 0.8.0)_
 
-Perform a live probation on current Windows system, and dump output
-for _all_ recycle bins available. It is supported under Windows
-Subsystem for Linux as well, performing probation on the Windows host
-instead. When using this option, recycle bin path is not shown,
-and Windows version is directly retrieved from registry.
+Live system probation
+Perform a live probation on current Windows system.
+See [[#Live system probation]] above for detail.
 
 
 **`-l CODEPAGE`**<br/>

@@ -4,10 +4,10 @@ The pre-Vista and post-Vista recycle bin formats
 [are so different][tech] that
 2 separate programs are used to read in each case:
 
-    Program     |                  Recycle bin from OS
---------------- | -----------------------------------------------------
-`rifiuti-vista` | Vista or Server 2008 &mdash; newest desktop or server
-`rifiuti`       | Windows 95 &mdash; XP or Server 2003
+|     Program     |                  Recycle bin from OS                  |
+| --------------- | ----------------------------------------------------- |
+| `rifiuti-vista` | Vista or Server 2008 &mdash; newest desktop or server |
+| `rifiuti`       | Windows 95 &mdash; XP or Server 2003                  |
 
 For normal usage, most people would want to use `rifiuti-vista` (or
 `rifiuti-vista.exe` on Windows). Note that both utilities are console
@@ -67,10 +67,10 @@ and post-Vista versions:
 Deleted time is in UTC time by default, and differ slightly under
 different output mode:
 
-|       Mode        |   Time format   |  (3PM at 2014 X'mas)   |
-| ----------------- | --------------- | ---------------------- |
-| Text (default)    | spreadsheet     | `2014-12-25 15:00:00`  |
-| XML (`-x` option) | [ISO 8601][iso] | `2014-12-25T15:00:00Z` |
+|      Mode      |   Time format   |  (3PM at 2014 X'mas)   |
+| -------------- | --------------- | ---------------------- |
+| Text (default) | spreadsheet     | `2014-12-25 15:00:00`  |
+| XML (`-f xml`) | [ISO 8601][iso] | `2014-12-25T15:00:00Z` |
 
 [iso]: https://www.iso.org/iso-8601-date-and-time-format.html
 
@@ -223,7 +223,7 @@ Force output content to use UTF-8 text encoding
 
 # Examples
 
-`rifiuti-vista.exe -x -z -o .\result.xml C:\case\S-1-2-3\`
+`rifiuti-vista.exe -f xml -z -o .\result.xml C:\case\S-1-2-3\`
 
 Scan for index files under `C:\case\S-1-2-3\`, adjust all deletion
 time for local time zone, and write XML output to `result.xml`
@@ -241,12 +241,11 @@ Only analyse a single index file and print each field in its own line
 
 Write comma-delimited result to `result.csv`
 
-`rifiuti -l CP1255 -n INFO2`
+`rifiuti -l CP1255 -f json INFO2`
 
 Assuming `INFO2` from Hebrew version of Windows, display entries
-using 8.3 file names without header and metadata
+using 8.3 file names, and output in JSON format
 
-`rifiuti-vista --live -n`
+`rifiuti-vista --live`
 
 Probe current Windows system and dump output for all recycle bins
-without header

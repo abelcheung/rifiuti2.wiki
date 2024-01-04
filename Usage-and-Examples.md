@@ -155,7 +155,6 @@ the time for Berlin (without daylight saving time) would be
 **`--live`**<br/>
 _(Since 0.8.0)_
 
-Live system probation
 Perform a live probation on current Windows system.
 See [[corresponding feature description above|Usage and Examples#Live system probation]] for detail.
 

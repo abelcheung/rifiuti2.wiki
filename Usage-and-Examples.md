@@ -157,7 +157,7 @@ _(Since 0.8.0)_
 
 Live system probation
 Perform a live probation on current Windows system.
-See [[#Live system probation]] above for detail.
+See [[corresponding feature description above|Usage and Examples#Live system probation]] for detail.
 
 
 **`-l CODEPAGE`**<br/>

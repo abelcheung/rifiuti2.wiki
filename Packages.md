@@ -74,7 +74,7 @@ version:
 | ------------------ | :------------------: | :------------: | -------- |
 | XP, Server 2003    |   [0.6.1][rel_061]   |      2.44      | -        |
 | Vista, Server 2008 |   [0.7.0][rel_070]   |      2.60      | AppVeyor |
-| 7, Server 2008 R2  | [latest][rel_latest] |     2.78.1     | GitHub   |
+| 7, Server 2008 R2  | [latest][rel_latest] |      2.78      | GitHub   |
 
 [rel_061]: https://github.com/abelcheung/rifiuti2/releases/tag/0.6.1
 [rel_070]: https://github.com/abelcheung/rifiuti2/releases/tag/0.7.0
